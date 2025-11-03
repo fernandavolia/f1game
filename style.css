@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #e9e7e7;
+  color: #0e0e0e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 20px; 
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  text-align: center;
+  color: #EE0000; 
+}
+
+/* CONTAINER PRINCIPAL (CARD MAIOR DO TABULEIRO) */
+.container {
+  background: white;
+  padding: 20px; 
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 780px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* PAINEL DE INFORMAÇÕES (CARDS SUPERIORES: MOVIMENTOS, TEMPO, REINICIAR) */
+.painel-info {
+  display: flex;
+  justify-content: space-between; 
+  align-items: flex-start; 
+  gap: 15px; 
+  width: 100%;
+  max-width: 780px; 
+  padding: 0 20px; 
+  box-sizing: border-box; 
+  margin-bottom: 20px;
+}
+
+/* ESTILO BASE PARA TODOS OS CARDS SUPERIORES */
+.card-info {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 10px; 
+  flex-grow: 1; 
+  flex-basis: 0; 
+  height: 65px; 
+  text-align: center;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+}
+
+.card-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.card-info span {
+  display: block; 
+  margin-top: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #EE0000;
+}
+
+/* ESTILO ESPECÍFICO PARA O CARD DO BOTÃO REINICIAR */
+.card-reiniciar {
+    justify-content: space-between; 
+    padding: 8px; 
+}
+
+.card-reiniciar p {
+    font-size: 12px; 
+    margin-bottom: 4px; 
+    color: #666; 
+}
+
+/* ESTILO DO BOTÃO REINICIAR */
+button {
+  background-color: #EE0000;
+  color: white;
+  border: none;
+  padding: 8px 12px; 
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px; 
+  transition: background 0.3s ease;
+  
+  width: 95%; 
+  height: auto; 
+}
+
+button:hover {
+  background-color: #d3595f;
+}
+
+/* TABULEIRO E CARTAS */
+.tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(6, 100px);
+  gap: 18px;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.carta {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  cursor: pointer;
+}
+
+.carta.virada {
+  transform: rotateY(180deg);
+}
+
+.carta .frente,
+.carta .verso {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.carta .frente {
+  transform: rotateY(180deg);
+}
+
+.carta img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* --- ESTILOS PARA JOGOS RELACIONADOS (ALINHAMENTO HORIZONTAL PERFEITO) --- */
+
+.jogos-relacionados {
+  margin-top: 30px; /* Mantém o espaçamento com o container principal */
+  display: flex;
+  justify-content: center;
+  gap: 15px; 
+  width: 100%;
+  max-width: 780px; /* Garante alinhamento com o container do tabuleiro */
+  flex-wrap: wrap; 
+}
+
+.card-jogo {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  
+  text-decoration: none;
+  color: #0e0e0e;
+  
+  width: 28%; /* AJUSTE FINAL: Reduzido para 28% */
+  flex-shrink: 0; /* NOVO: Garante que os cards não diminuam antes de quebrar a linha */
+  min-width: 150px; 
+  transition: transform 0.2s;
+}
+
+.card-jogo:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-jogo img {
+  width: 100%; 
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.card-jogo h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #EE0000; 
+}
+
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .tabuleiro {
+    grid-template-columns: repeat(4, 80px);
+    gap: 12px;
+  }
+
+  .carta {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 500px) {
+  /* Ajustes para Cards Superiores */
+  .painel-info {
+    gap: 10px;
+    padding: 0 10px;
+  }
+  
+  .card-info, .card-reiniciar {
+    width: 30%; 
+    height: 50px;
+    padding: 5px;
+    flex-basis: auto;
+  }
+  
+  .card-info p {
+    font-size: 11px;
+  }
+  
+  .card-info span {
+    font-size: 18px;
+  }
+  
+  button {
+    font-size: 10px;
+    padding: 6px 8px;
+    height: auto;
+  }
+
+  /* Ajustes para Cards de Jogos Relacionados: Empilha em telas MUITO pequenas */
+  .jogos-relacionados {
+    flex-direction: column; 
+    align-items: center;
+  }
+  
+  .card-jogo {
+    width: 80%; 
+    max-width: 300px;
+    min-width: 0; 
+  }
+
+  /* Ajustes para Tabuleiro */
+  .tabuleiro {
+    grid-template-columns: repeat(4, 65px);
+    gap: 10px;
+  }
+
+  .carta {
+    width: 65px;
+    height: 65px;
+  }
+}

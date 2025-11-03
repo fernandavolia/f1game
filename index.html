@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jogo da Memória de F1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <h1>Jogo da Memória - Equipes de F1 🏎️</h1>
+
+  <div class="painel-info">
+    
+    <div class="card-info">
+      <p>MOVIMENTOS</p>
+      <span id="tentativas">0</span>
+    </div>
+    
+    <div class="card-info">
+      <p>TEMPO</p>
+      <span id="tempo">00:00</span>
+    </div>
+    
+    <div class="card-info card-reiniciar">
+      <p>TENTAR NOVAMENTE</p>
+      <button onclick="reiniciarJogo()">Reiniciar Jogo</button>
+    </div>
+
+  </div>
+
+  <div class="container">
+    <div class="tabuleiro" id="tabuleiro"></div>
+  </div>
+
+  <div class="jogos-relacionados">
+    
+    <a href="#" class="card-jogo">
+      <img src="pilotos_2025.png" alt="Jogo da Memória de Pilotos de F1 2025">
+      <h3>Pilotos de F1 - 2025</h3>
+    </a>
+    
+    <a href="#" class="card-jogo">
+      <img src="lendarios.png" alt="Jogo da Memória de Pilotos Lendários de F1">
+      <h3>Pilotos Lendários de F1</h3>
+    </a>
+    
+    <a href="#" class="card-jogo">
+      <img src="quiz.png" alt="Quiz de F1">
+      <h3>Quiz de F1</h3>
+    </a>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
